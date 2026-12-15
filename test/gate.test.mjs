@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {init,check} from '../skills/varkai-creative/scripts/gate.mjs';
+const sha='a'.repeat(40);
+const fixture=()=>{const r=init(sha);Object.assign(r,{implementer:'fixture I',reviewer:'fixture R',attestation:'synthetic'});for(const i of [...r.requirements,...r.tests])Object.assign(i,{status:'pass',evidence:['synthetic'],reason:'synthetic'});return r};
+test('clean fixture',()=>assert.deepEqual(check(fixture(),sha),[]));
+test('pending blocked',()=>assert(check(init(sha),sha).length));
+test('critical finding blocked',()=>{let r=fixture();r.findings.push({id:'a',severity:'critical',status:'accepted'});assert(check(r,sha).some(e=>e.includes('critical')));});
+test('non-waivable requirements',()=>{let r=fixture();r.requirements[0].status='not-applicable';assert(check(r,sha).length);});
+test('planned smoke',()=>{let r=fixture();r.tests[0].status='planned';assert.deepEqual(check(r,sha),[]);});
+test('self-review blocked',()=>{let r=fixture();r.reviewer=r.implementer;assert(check(r,sha).length);});
+test('missing evidence blocked',()=>{let r=fixture();r.requirements[0].evidence=[];assert(check(r,sha).length);});
+test('stale candidate blocked',()=>assert(check(fixture(),'b'.repeat(40)).length));

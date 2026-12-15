@@ -1,0 +1,4 @@
+interface:
+  display_name: "Varkai Creative"
+  short_description: "Design, refine and verify production websites"
+  default_prompt: "Use $varkai-creative to audit, design, build and verify this website."

@@ -1,0 +1,10 @@
+# Accessibility and network performance
+
+Target applicable WCAG 2.2 AA criteria; verify current standard and use ARIA APG for widgets. No automated test can establish full conformance.
+- Use native HTML semantics, meaningful heading/landmark structure, labels, alt text, accessible status messages and error association. Ensure keyboard operation, visible unobscured focus, logical order, focus restoration, no traps, accessible authentication and non-drag alternative.
+- Measure text/UI contrast, target sizes, zoom and reflow, non-color cues, accessible names/roles/values; manually check assistive technologies for high-risk workflows. Test reduced-motion mode and media controls. Keyboard and screen reader results must be actual observed results.
+- Measure current baseline and candidate under documented viewport, network, CPU, cold/warm cache. Inspect request waterfall, render-blocking resources, long main-thread tasks, layout shifts, largest element and slow interactions. Distinguish lab vs field. Good field p75 targets are LCP <= 2.5s, INP <= 200ms, CLS <= 0.1; do not falsely present lab proxies as field results.
+- Set route-specific asset and JS budgets; ship only required dependencies, avoid unnecessary third-party loading, compress text, use responsive optimized images with dimensions, prioritize real hero/LCP image and lazy-load noncritical media. Use font subsetting/needed weights and stable fallbacks.
+- Avoid redundant requests, redirect chains and excessive origin trips. Use CDN only when helpful, long cache for fingerprinted public assets, deliberate policy for HTML and no shared caching of private/personalized data; test cache headers and variants.
+- Use maintained TLS and HTTP configuration; never weaken transport security to improve scores. Avoid obsolete protocol workarounds unless measured. Minimize network and rendering bottlenecks separately.
+- Verify actual mobile and slow-network usability, loading and error states, no blank content during animation, and no unexpected scroll jank. Use PageSpeed Insights/WebPageTest or equivalent when authorized; disclose lack of field data.
